@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Auto Caption Generator – Hindi, Hinglish & English | DFA Caption Studio</title>
+<meta name="description" content="Video par free auto captions banayein: Hindi, Hinglish, English aur 20+ bhashayein. Koi watermark nahi, login nahi, time limit nahi. 100 styles, SRT download aur 1080p captioned video.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Auto Caption Generator – Hindi, Hinglish & English">
+<meta property="og:description" content="Bina watermark, bina login. Reels aur Shorts ke liye 100 caption styles. Video kahin upload nahi hoti.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E8730C">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iI0U4NzMwQyIvPjxyZWN0IHg9IjYiIHk9IjE4IiB3aWR0aD0iMjAiIGhlaWdodD0iMy41IiByeD0iMS43NSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjIzLjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTAiIHI9IjQuNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Anton&family=Baloo+2:wght@500;700;800&family=Bangers&family=Bebas+Neue&family=Eczar:wght@800&family=Hind:wght@700&family=JetBrains+Mono:wght@500&family=Kalam:wght@700&family=Khand:wght@700&family=Kurale&family=Laila:wght@700&family=Montserrat:wght@900&family=Mukta:wght@400;600;700;800&family=Oswald:wght@700&family=Pacifico&family=Palanquin+Dark:wght@700&family=Permanent+Marker&family=Poppins:wght@800&family=Rajdhani:wght@700&family=Righteous&family=Rozha+One&family=Teko:wght@600&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap">
+<style>
+/* DFA Caption Studio — shared styles
+   Layout: sticky slim nav, content column (max 1200px), tool in two panes, prose pages at reading width. */
+:root{
+  --bg:#EEF1F6; --surface:#FFFFFF; --ink:#14213D; --muted:#5B6680; --line:#D6DCE8;
+  --accent:#E8730C; --accent-ink:#B4560A; --accent-soft:#FCE9D8; --ok:#1F8A5B; --err:#C2410C;
+  --f-display:"Baloo 2","Mukta",system-ui,sans-serif;
+  --f-body:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1626; --surface:#18213A; --ink:#E8ECF5; --muted:#9AA5BF; --line:#2A3553;
+  --accent:#F28C2A; --accent-ink:#F8A85A; --accent-soft:#3A2A1C; --ok:#4CC38A; --err:#FB923C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1626; --surface:#18213A; --ink:#E8ECF5; --muted:#9AA5BF; --line:#2A3553;
+  --accent:#F28C2A; --accent-ink:#F8A85A; --accent-soft:#3A2A1C; --ok:#4CC38A; --err:#FB923C; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+img{max-width:100%}
+a{color:var(--accent-ink)}
+[hidden]{display:none!important}
+.container{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{flex:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:var(--bg)}
+.nav-links .btn{margin-left:6px}
+.icon-btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:none}
+.menu-btn{display:none}
+@media (max-width:820px){
+  .menu-btn{display:grid}
+  .nav-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left,0px)) 14px}
+  .nav-links.open{display:flex}
+  .nav-links .btn{margin:6px 0 0;text-align:center}
+}
+
+/* ---------- buttons + form controls ---------- */
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.big{font-family:var(--f-display);font-size:18px;padding:10px 20px}
+.btn.sm{font-size:13px;padding:5px 10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label,.lbl{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+select,input[type=text],input[type=email],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+textarea{resize:vertical}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 150px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.pro-tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;background:var(--ink);color:var(--surface);padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:middle;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{padding-block:28px 12px}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0;text-wrap:balance;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:62ch;margin:10px 0 0}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:6px}
+
+/* ---------- ads ---------- */
+.ad{margin:18px auto;max-width:970px;min-height:0;text-align:center}
+.ad-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ad-ph{min-height:90px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- tool ---------- */
+.app{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start;padding-block:8px 8px}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.stage-col{position:sticky;top:76px}
+@media (max-width:900px){.stage-col{position:static}}
+.stage{position:relative;margin:0 auto;max-width:100%;border-radius:10px;overflow:hidden;background:#000}
+.stage canvas{display:block;width:100%;height:100%}
+.src-video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.player{display:flex;align-items:center;gap:10px}
+.player .time{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.player input{flex:1}
+.cur{font-size:14px;color:var(--muted)} .cur b{color:var(--ink)}
+.fname{font-family:var(--f-mono);font-size:12px;color:var(--muted);word-break:break-all}
+.drop{position:relative;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;display:block}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{font-family:var(--f-display);font-size:19px;display:block;color:var(--ink);text-transform:none;letter-spacing:0}
+.drop small{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;font-size:14px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.step{display:flex;flex-direction:column;gap:10px;min-width:0}
+.step h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
+.step h2 i{font-style:normal;font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.step-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip span{opacity:.6;font-family:var(--f-mono);font-size:11px;margin-left:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:400px;overflow-y:auto;padding:2px 4px 2px 2px}
+.gs{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:5px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.gs canvas{width:100%;aspect-ratio:16/9;border-radius:6px;display:block}
+.gs span{font-size:12px;font-weight:600;line-height:1.2;padding:0 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.custom{display:flex;flex-direction:column;gap:8px}
+details.grp-box{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.grp-box summary{cursor:pointer;padding:10px 12px;font-weight:700;font-family:var(--f-display);font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.grp-box summary::-webkit-details-marker{display:none}
+details.grp-box summary::after{content:"+";font-family:var(--f-mono);color:var(--muted)}
+details.grp-box[open] summary::after{content:"–"}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 12px 12px;align-items:end}
+.grp .field{flex:none}
+.grp label output,.field label output{font-family:var(--f-mono);color:var(--ink);margin-left:4px;font-size:11px;text-transform:none}
+.status{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.status.err{color:var(--err)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.bar.indet>div{width:35%;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.bar.indet>div{animation:none;width:100%;opacity:.5}}
+.badge{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent-ink);padding:3px 8px;border-radius:5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px}
+.replace{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.replace input{flex:1 1 110px;width:auto;min-width:0;padding:6px 8px;font-size:14px}
+.caps{display:flex;flex-direction:column;gap:6px;max-height:440px;overflow-y:auto;padding-right:4px}
+.cap{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px;border-radius:9px;border:1px solid transparent}
+.cap.on{border-color:var(--accent);background:var(--accent-soft)}
+.times{display:flex;flex-direction:column;gap:4px}
+.times input{font-family:var(--f-mono);font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums}
+.cap textarea{font-size:15px;min-height:58px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mini button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:3px 6px;cursor:pointer;min-width:28px}
+.mini button:hover{color:var(--ink);border-color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;padding:12px;text-align:center}
+.exports{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- content sections ---------- */
+.section{padding-block:36px 8px}
+.section h2{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.section .lead{color:var(--muted);max-width:64ch;margin:0 0 18px}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.feature h3{font-family:var(--f-display);font-size:18px;margin:0 0 4px}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.how li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;counter-increment:s}
+.how li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;margin-bottom:8px}
+.how b{font-family:var(--f-display);font-size:18px;display:block}
+.how span{color:var(--muted);font-size:15px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.us{background:var(--accent-soft);font-weight:700}
+.yes{color:var(--ok);font-weight:700}
+.no{color:var(--err);font-weight:700}
+.faq{display:flex;flex-direction:column;gap:8px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0}
+.faq details p{margin:0 0 12px;color:var(--muted)}
+
+/* ---------- prose pages ---------- */
+.page{padding-block:32px 24px}
+.prose{max-width:720px}
+.prose h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.prose h2{font-family:var(--f-display);font-size:24px;margin:28px 0 6px;text-wrap:balance}
+.prose h3{font-family:var(--f-display);font-size:19px;margin:20px 0 4px}
+.prose p,.prose li{font-size:17px}
+.prose .meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+.prose code{font-family:var(--f-mono);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.prose pre{font-family:var(--f-mono);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.callout{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.card h3{font-family:var(--f-display);font-size:19px;margin:0;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:900px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.plan h2{font-family:var(--f-display);font-size:24px;margin:0}
+.price{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1}
+.price small{font-size:16px;color:var(--muted);font-weight:500}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.plan li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.plan li.x::before{content:"–";color:var(--muted)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal-box{background:var(--surface);color:var(--ink);border-radius:14px;padding:20px;max-width:420px;width:100%;border:1px solid var(--line)}
+.modal-box h3{font-family:var(--f-display);font-size:22px;margin:0 0 6px}
+.modal-box p{color:var(--muted);margin:0 0 14px}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+footer{margin-top:40px;border-top:1px solid var(--line);background:var(--surface)}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted);text-decoration:none;font-size:14px}
+footer a:hover{color:var(--ink)}
+footer p{margin:0;color:var(--muted);font-size:14px}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DFA Caption Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free auto caption generator for Hindi, Hinglish and English videos with 100 caption styles, SRT export and captioned video download."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Kya ye caption generator sach me free hai?","acceptedAnswer":{"@type":"Answer","text":"Haan. Captions banana, edit karna, SRT/VTT download aur captioned video download sab free hai. Koi watermark nahi lagta aur login ki zaroorat nahi."}},
+{"@type":"Question","name":"Kya meri video kisi server par upload hoti hai?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Captions aapke apne browser me AI model se bante hain. Video aapke device se bahar nahi jaati."}},
+{"@type":"Question","name":"Hinglish captions kaise banate hain?","acceptedAnswer":{"@type":"Answer","text":"Caption ki bhasha me Hinglish chunein. Tool Hindi awaaz ko sunkar Roman script me likhta hai, jaise 'aaj hum seekhenge'."}},
+{"@type":"Question","name":"Kitni lambi video par captions ban sakte hain?","acceptedAnswer":{"@type":"Answer","text":"Koi fixed limit nahi hai. Lambi video me zyada samay lagta hai, jo aapke computer ki speed par depend karta hai."}},
+{"@type":"Question","name":"Instagram Reels ya YouTube Shorts ke liye kaunsa size chunein?","acceptedAnswer":{"@type":"Answer","text":"Video settings me 9:16 chunein. Square post ke liye 1:1 aur YouTube video ke liye 16:9."}}
+]}
+</script>
+<script>
+/* =====================================================================
+   SITE SETTINGS — sirf yahi file edit karni hai.
+   ===================================================================== */
+window.SITE_CONFIG = {
+  name: 'DFA Caption Studio',
+  domain: 'https://captions.digitalfutureacademy.com',
+  email: 'info@digitalfutureacademy.com',
+
+  /* ---------- Google AdSense ----------
+     1. AdSense approve hone ke baad apna publisher ID yahan daalo (ca-pub-...).
+     2. AdSense me "Display ads" units banao aur unke slot IDs neeche daalo.
+     3. enabled: true kar do.
+     Jab tak enabled false hai, ads nahi dikhenge. */
+  ads: {
+    enabled: false,
+    client: 'ca-pub-XXXXXXXXXXXXXXXX',
+    slots: { top: '', middle: '', bottom: '', article: '', sidebar: '' },
+    showPlaceholders: true   // testing me "Ad space" dikhata hai; live karne se pehle false karo
+  },
+
+  /* ---------- Pro (paid) plan ----------
+     Abhi sab kuch FREE hai (enabled: false).
+     Paid shuru karne ke liye:
+       enabled: true
+       checkoutUrl: Razorpay / Instamojo payment page ka link
+       verifyUrl:   aapka server URL jo license key check kare
+                    (POST {key} → {valid:true, until:"2027-01-01"})
+     features list me jo cheezein hain wo sirf Pro users ko milengi. */
+  pro: {
+    enabled: false,
+    priceMonthlyINR: 199,
+    priceYearlyINR: 1499,
+    checkoutUrl: '',
+    verifyUrl: '',
+    features: ['model-best', 'export-1080', 'brand-logo', 'no-ads', 'long-video'],
+    freeMaxMinutes: 10
+  }
+};
+
+</script>
+<script>
+/* Shared on every page: theme toggle, mobile menu, Pro plan helpers, AdSense slots. */
+(() => {
+  const C = window.SITE_CONFIG || {ads:{}, pro:{}};
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k){ try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------- theme ---------- */
+  const saved = store.get('cs-theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-theme-toggle]'); if (!t) return;
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next; store.set('cs-theme', next);
+  });
+
+  /* ---------- mobile menu ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-menu]'); if (!b) return;
+    const nav = document.querySelector('.nav-links'); const open = nav.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---------- Pro ---------- */
+  const PRO_KEY = 'cs-pro';
+  const Pro = {
+    enabled: !!(C.pro && C.pro.enabled),
+    active(){
+      if (!this.enabled) return false;
+      try { const p = JSON.parse(store.get(PRO_KEY) || 'null'); return !!(p && p.valid && new Date(p.until) > new Date()); }
+      catch (e) { return false; }
+    },
+    /* true = allowed. When Pro is switched off in config, everything is free. */
+    can(feature){
+      if (!this.enabled) return true;
+      if (!C.pro.features.includes(feature)) return true;
+      return this.active();
+    },
+    async activate(key){
+      if (!C.pro.verifyUrl) return {ok:false, msg:'License check abhi set nahi hai.'};
+      try {
+        const r = await fetch(C.pro.verifyUrl, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({key})});
+        const d = await r.json();
+        if (d.valid){ store.set(PRO_KEY, JSON.stringify({valid:true, until:d.until, key})); return {ok:true}; }
+        return {ok:false, msg:'Ye license key sahi nahi hai ya expire ho gayi hai.'};
+      } catch (e) { return {ok:false, msg:'Server se connect nahi ho paaya. Internet check karke dobara try karein.'}; }
+    },
+    deactivate(){ store.del(PRO_KEY); },
+    upsell(featureName){
+      let m = document.getElementById('pro-modal');
+      if (!m){
+        m = document.createElement('div'); m.id = 'pro-modal'; m.className = 'modal'; m.hidden = true;
+        m.innerHTML = `<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pro-t">
+          <h3 id="pro-t">Ye Pro feature hai</h3><p id="pro-d"></p>
+          <div class="modal-actions"><a class="btn primary" href="pricing.html">Pro dekhein</a><button class="btn" data-close>Baad me</button></div></div>`;
+        document.body.appendChild(m);
+        m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.hidden = true; });
+      }
+      m.querySelector('#pro-d').textContent = `${featureName} Pro plan me milta hai. Pro me ads nahi hote, best Hindi accuracy, 1080p export aur apna logo milta hai.`;
+      m.hidden = false;
+    }
+  };
+  window.Pro = Pro;
+
+  /* ---------- AdSense ---------- */
+  function fillAds(){
+    const A = C.ads || {};
+    const slots = document.querySelectorAll('.ad[data-slot]');
+    const noAds = Pro.enabled && Pro.active();
+    if (noAds || !A.enabled || !A.client || A.client.includes('XXXX')){
+      slots.forEach(s => {
+        if (!noAds && A.showPlaceholders){ s.classList.add('ad-ph'); s.innerHTML = '<span>Ad space</span>'; }
+        else s.remove();
+      });
+      return;
+    }
+    const sc = document.createElement('script'); sc.async = true; sc.crossOrigin = 'anonymous';
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(A.client);
+    document.head.appendChild(sc);
+    slots.forEach(s => {
+      const id = A.slots && A.slots[s.dataset.slot];
+      if (!id){ s.remove(); return; }
+      s.innerHTML = `<span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="${A.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fillAds) : fillAds();
+
+  /* ---------- footer year + site name ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+    document.querySelectorAll('[data-email]').forEach(el => el.textContent = C.email);
+  });
+})();
+
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="./" aria-label="DFA Caption Studio home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#E8730C"/><rect x="6" y="18" width="20" height="3.5" rx="1.75" fill="#fff"/><rect x="9" y="23.5" width="14" height="3" rx="1.5" fill="#fff" opacity=".7"/><circle cx="16" cy="10" r="4.5" fill="#fff"/></svg>
+      Caption<span>Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./" aria-current="page">Tool</a>
+      <a class="btn primary" href="#tool">Free me shuru karein</a>
+    </nav>
+    <div class="row" style="gap:6px;flex-wrap:nowrap">
+      <button class="icon-btn" data-theme-toggle aria-label="Light ya dark theme">◐</button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container hero">
+    <h1>Free auto captions, <em>Hindi, Hinglish</em> aur English me</h1>
+    <p>Video daalo, AI apne aap captions likh dega. 100 styles me se chuno, edit karo aur Reels, Shorts ya YouTube ke liye download karo.</p>
+    <ul class="ticks">
+      <li>Koi watermark nahi</li><li>Login nahi</li><li>Time limit nahi</li><li>Video upload nahi hoti</li><li>1080p export</li>
+    </ul>
+  </section>
+
+  <div class="container"><div class="ad" data-slot="top"></div></div>
+
+  <section class="container" id="tool" aria-label="Caption tool">
+    <div class="app">
+      <div class="pane stage-col" aria-label="Preview">
+        <div class="stage" id="stage" style="aspect-ratio:9/16;max-height:68vh">
+          <canvas id="view" aria-label="Caption preview"></canvas>
+        </div>
+        <video id="video" class="src-video" playsinline preload="auto" aria-hidden="true"></video>
+        <div class="player">
+          <button class="icon-btn" id="play" aria-label="Play">▶</button>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Video position">
+          <span class="time" id="ptime">0:00 / 0:00</span>
+        </div>
+        <div class="cur">Style: <b id="curName">Classic White</b></div>
+        <div class="fname" id="fname">Abhi example chal raha hai. Apni video upload karein.</div>
+        <p class="hint">Spacebar se play/pause. Ctrl+Z se undo.</p>
+      </div>
+
+      <div class="pane" aria-label="Workbench">
+        <div class="status" id="restore" hidden>
+          <span id="restoreText"></span>
+          <div class="row" style="gap:8px"><button class="btn sm primary" id="restoreYes">Wapas laayein</button><button class="btn sm" id="restoreNo">Hatayein</button></div>
+        </div>
+
+        <div class="step">
+          <h2><i>1</i>Video upload karein</h2>
+          <label class="drop" id="drop" for="file">
+            <strong>Video ya audio yahan chhodein</strong>
+            <small>ya tap karke chunein · MP4, MOV, WEBM, MP3, WAV</small>
+            <input type="file" id="file" accept="video/*,audio/*">
+          </label>
+        </div>
+
+        <div class="step">
+          <h2><i>2</i>Captions banayein</h2>
+          <div class="row">
+            <div class="field">
+              <label for="lang">Caption ki bhasha</label>
+              <select id="lang">
+                <optgroup label="Sabse popular">
+                  <option value="hinglish">Hinglish (Roman: "aaj seekhenge")</option>
+                  <option value="hindi">Hindi (देवनागरी)</option>
+                  <option value="english">English</option>
+                  <option value="hi-en">Hindi awaaz → English captions</option>
+                  <option value="auto">Auto detect</option>
+                </optgroup>
+                <optgroup label="Indian bhashayein">
+                  <option value="punjabi">Punjabi</option><option value="marathi">Marathi</option><option value="gujarati">Gujarati</option>
+                  <option value="bengali">Bengali</option><option value="tamil">Tamil</option><option value="telugu">Telugu</option>
+                  <option value="kannada">Kannada</option><option value="malayalam">Malayalam</option><option value="urdu">Urdu</option><option value="nepali">Nepali</option>
+                </optgroup>
+                <optgroup label="Duniya ki bhashayein">
+                  <option value="arabic">Arabic</option><option value="spanish">Spanish</option><option value="french">French</option>
+                  <option value="german">German</option><option value="portuguese">Portuguese</option><option value="russian">Russian</option>
+                  <option value="indonesian">Indonesian</option><option value="japanese">Japanese</option><option value="korean">Korean</option><option value="chinese">Chinese</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">Accuracy</label>
+              <select id="model">
+                <option value="onnx-community/whisper-tiny">Fast · ~75 MB</option>
+                <option value="onnx-community/whisper-base" selected>Balanced · ~150 MB</option>
+                <option value="onnx-community/whisper-small">Best Hindi · ~500 MB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wpc">Words per caption <output id="wpcv">4</output></label>
+              <input type="range" id="wpc" min="1" max="10" value="4">
+            </div>
+          </div>
+          <button class="btn primary big" id="go" disabled>Auto captions banayein</button>
+          <div class="status" id="status" hidden>
+            <span id="statusText"></span>
+            <div class="bar" id="sbar"><div></div></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head">
+            <h2><i>3</i>Style chunein</h2>
+            <button class="btn sm" id="rand">Random style</button>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Style category"></div>
+          <div class="gallery" id="gallery" role="group" aria-label="Caption styles"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head">
+            <h2><i>4</i>Customize karein</h2>
+            <button class="btn sm" id="saveStyle">Mera style save karein</button>
+          </div>
+          <p class="hint" id="saveMsg">Font, rang, gradient, outline, shadow, glow, background, highlight aur animation, sab badal sakte hain.</p>
+          <div class="custom" id="custom"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head">
+            <h2><i>5</i>Text edit karein</h2>
+            <span class="badge" id="exBadge">Example</span>
+            <span class="hint" id="capCount"></span>
+          </div>
+          <div class="toolbar">
+            <button class="btn sm" id="undo">↶ Undo</button>
+            <button class="btn sm" id="redo">↷ Redo</button>
+            <button class="btn sm" id="emoji">😊 Auto emoji</button>
+            <button class="btn sm" id="shiftM" title="Sab captions 0.1 second pehle">−0.1s</button>
+            <button class="btn sm" id="shiftP" title="Sab captions 0.1 second baad">+0.1s</button>
+            <label class="btn sm" for="importFile" style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">SRT import<input type="file" id="importFile" accept=".srt,.vtt,text/vtt" hidden></label>
+          </div>
+          <div class="replace">
+            <input type="text" id="findT" placeholder="Dhoondhein" aria-label="Dhoondhein">
+            <input type="text" id="replT" placeholder="Iske saath badlein" aria-label="Badlein">
+            <button class="btn sm" id="doReplace">Sab badlein</button>
+          </div>
+          <p class="hint" id="replMsg">Kisi word ko *star* me likho, jaise *SEO*, to wo hamesha highlight rang me dikhega.</p>
+          <div class="caps" id="caps"></div>
+        </div>
+
+        <div class="step">
+          <h2><i>6</i>Video settings</h2>
+          <div class="row">
+            <div class="field">
+              <label for="aspect">Size</label>
+              <select id="aspect">
+                <option value="orig">Original</option>
+                <option value="9:16">9:16 · Reels, Shorts</option>
+                <option value="1:1">1:1 · Square post</option>
+                <option value="4:5">4:5 · Instagram feed</option>
+                <option value="16:9">16:9 · YouTube</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quality">Quality</label>
+              <select id="quality">
+                <option value="720">720p</option>
+                <option value="1080" selected>1080p Full HD</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="head">Upar heading (optional)</label><input type="text" id="head" placeholder="Jaise: 3 SEO Tips"></div>
+            <div class="field" style="flex:0 1 90px"><label for="headC">Text</label><input type="color" id="headC" value="#111111"></div>
+            <div class="field" style="flex:0 1 90px"><label for="headBg">Patti</label><input type="color" id="headBg" value="#ffd400"></div>
+          </div>
+          <div class="row" style="align-items:end">
+            <label class="check" style="flex:1 1 180px"><input type="checkbox" id="bar"> Neeche progress bar</label>
+            <div class="field" style="flex:0 1 90px"><label for="barC">Bar color</label><input type="color" id="barC" value="#e8730c"></div>
+          </div>
+          <div class="row" style="align-items:end">
+            <div class="field">
+              <label for="logoFile">Apna logo <span class="pro-tag pro-only" hidden>Pro</span></label>
+              <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            </div>
+            <div class="field" style="flex:0 1 120px">
+              <label for="logoPos">Jagah</label>
+              <select id="logoPos"><option value="tr">Upar right</option><option value="tl">Upar left</option><option value="br">Neeche right</option><option value="bl">Neeche left</option></select>
+            </div>
+            <div class="field" style="flex:0 1 130px"><label for="logoSize">Size <output id="o-logoSize">16</output></label><input type="range" id="logoSize" min="6" max="35" value="16"></div>
+            <button class="btn sm" id="logoClear" hidden>Logo hatayein</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2><i>7</i>Download</h2>
+          <div class="exports">
+            <button class="btn primary" id="dlVid" disabled>Captioned video</button>
+            <button class="btn" id="dlSrt">SRT file</button>
+            <button class="btn" id="dlVtt">VTT file</button>
+            <button class="btn" id="dlTxt">Text script</button>
+          </div>
+          <div class="status" id="expStatus" hidden>
+            <span id="expText"></span>
+            <div class="bar"><div id="expBar"></div></div>
+          </div>
+          <p class="hint">SRT file YouTube, Facebook, CapCut aur Premiere Pro me seedha lag jaati hai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad" data-slot="middle"></div></div>
+
+  <section class="container section" id="features">
+    <h2>Jo baaki tools paise lekar dete hain, wo yahan free hai</h2>
+    <p class="lead">Popular caption tools ke free plan me watermark, minute limit ya 720p jaisi rok hoti hai. Yahan aisa kuch nahi.</p>
+    <div class="features">
+      <div class="feature"><h3>Hinglish jo sahi padhe</h3><p>Hindi awaaz ko Roman script me likhta hai, jaise log Instagram par likhte hain. Website, Google, SEO jaise words English me hi rehte hain.</p></div>
+      <div class="feature"><h3>20+ bhashayein</h3><p>Hindi, Punjabi, Marathi, Gujarati, Bengali, Tamil, Telugu aur duniya ki badi bhashayein. Hindi video ke English subtitles bhi.</p></div>
+      <div class="feature"><h3>100 ready styles</h3><p>Normal, gradient, highlight, pill, karaoke, pop, neon aur box. Har style ka live preview.</p></div>
+      <div class="feature"><h3>Har cheez custom</h3><p>24 fonts, gradient text, outline, shadow, glow, background box, highlight aur 6 animations. Apna style save bhi karo.</p></div>
+      <div class="feature"><h3>Word-by-word highlight</h3><p>Jo word bola ja raha hai wo rang badalta, bada hota ya patti me aata hai, bilkul viral reels jaisa.</p></div>
+      <div class="feature"><h3>Video kahin nahi jaati</h3><p>AI aapke browser me chalta hai. Client ki video, private class ya personal content safe rehta hai.</p></div>
+      <div class="feature"><h3>Reels, Shorts, YouTube size</h3><p>9:16, 1:1, 4:5 aur 16:9 me ek click me badlo. Khaali jagah blur background se bhar jaati hai.</p></div>
+      <div class="feature"><h3>Heading, progress bar, logo</h3><p>Video ke upar heading, neeche progress bar aur kone me apna logo lagao.</p></div>
+      <div class="feature"><h3>Auto emoji</h3><p>Paisa, Google, tips, success jaise words ke saath matching emoji apne aap lag jaate hain.</p></div>
+      <div class="feature"><h3>Pro editor</h3><p>Undo/redo, find & replace, caption todna-jodna, poori timing aage-peeche, aur SRT import.</p></div>
+      <div class="feature"><h3>Auto save</h3><p>Galti se tab band ho gaya? Captions aur style browser me save rehte hain.</p></div>
+      <div class="feature"><h3>Sab formats</h3><p>MP4 captioned video, SRT, VTT aur poora text script. YouTube, Facebook, CapCut sab me chalta hai.</p></div>
+    </div>
+  </section>
+
+  <section class="container section" id="how">
+    <h2>Kaise use karein</h2>
+    <p class="lead">Teen minute se kam me pehli captioned video.</p>
+    <ol class="how">
+      <li><b>Video daalo</b><span>MP4, MOV ya audio file chuno. Phone ki video bhi chalegi.</span></li>
+      <li><b>Bhasha chuno</b><span>Hinglish, Hindi ya English chuno aur "Auto captions banayein" dabao.</span></li>
+      <li><b>Style lagao</b><span>100 styles me se chuno ya apna banao. Galat word ho to theek karo.</span></li>
+      <li><b>Download karo</b><span>Captioned video ya SRT file download karke post karo.</span></li>
+    </ol>
+  </section>
+
+  <section class="container section" id="compare">
+    <h2>Doosre tools se tulna</h2>
+    <p class="lead">Free plan ki tulna, November 2026 tak ki public jaankari ke hisaab se. Unke plan badal sakte hain.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Free plan me</th><th>DFA Caption Studio</th><th>VEED</th><th>Kapwing</th><th>Submagic</th><th>Captions</th></tr></thead>
+        <tbody>
+          <tr><td>Watermark</td><td class="us yes">Nahi</td><td class="no">Haan</td><td class="no">Haan</td><td>—</td><td class="no">Haan</td></tr>
+          <tr><td>Video length</td><td class="us yes">Koi limit nahi</td><td>10 min</td><td>4 min export</td><td>3 videos</td><td>Limited</td></tr>
+          <tr><td>Export quality</td><td class="us yes">1080p</td><td>720p</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Login zaroori</td><td class="us yes">Nahi</td><td class="no">Haan</td><td class="no">Haan</td><td class="no">Haan</td><td class="no">Haan</td></tr>
+          <tr><td>Video server par upload</td><td class="us yes">Nahi</td><td class="no">Haan</td><td class="no">Haan</td><td class="no">Haan</td><td class="no">Haan</td></tr>
+          <tr><td>Hinglish (Roman)</td><td class="us yes">Haan</td><td>Kamzor</td><td>Kamzor</td><td>—</td><td>—</td></tr>
+          <tr><td>Paid plan</td><td class="us">Abhi free</td><td>$14–18/mo</td><td>$16–24/mo</td><td>$12–19/mo</td><td>$24.99/mo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container section" id="faq">
+    <h2>Aksar pooche jaane wale sawaal</h2>
+    <div class="faq">
+      <details><summary>Kya ye sach me free hai?</summary><p>Haan. Captions banana, edit karna, SRT/VTT download aur captioned video download sab free hai. Koi watermark nahi lagta aur login ki zaroorat nahi.</p></details>
+      <details><summary>Kya meri video kisi server par upload hoti hai?</summary><p>Nahi. Captions aapke browser me AI model se bante hain, video aapke device se bahar nahi jaati. Pehli baar sirf AI model download hota hai.</p></details>
+      <details><summary>Captions kitne sahi aate hain?</summary><p>Saaf awaaz me zyada tar words sahi aate hain. Shor, music ya bahut tez bolne par kuch galtiyan ho sakti hain, jinhe step 5 me theek kar sakte hain. Hindi ke liye "Best Hindi" accuracy sabse achhi hai.</p></details>
+      <details><summary>Kitna time lagta hai?</summary><p>Ye aapke device par depend karta hai. Achhe laptop par 1 minute ki video aam taur par 1–2 minute leti hai. GPU wale browser me ye aur tez hota hai.</p></details>
+      <details><summary>Phone par chalega?</summary><p>Haan, Chrome me chalta hai. Lambi video ke liye laptop ya computer behtar hai kyunki AI ko memory chahiye.</p></details>
+      <details><summary>SRT file kya hoti hai?</summary><p>SRT ek simple text file hai jisme har caption ka time aur text hota hai. YouTube aur Facebook par upload karne se captions on/off wale ban jaate hain.</p></details>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad" data-slot="bottom"></div></div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span data-year></span> DFA Caption Studio · Digital Future Academy</p>
+    
+  </div>
+</footer>
+<script>
+/* DFA Caption Studio — caption tool. Runs fully in the browser (open-source Whisper via transformers.js). */
+(() => {
+const $ = id => document.getElementById(id);
+const C = window.SITE_CONFIG || {pro:{}};
+const Pro = window.Pro || {enabled:false, can:() => true, upsell(){}};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch (e) {} }
+};
+const video = $('video'), view = $('view'), stage = $('stage');
+
+/* ================= Hinglish: Devanagari → Roman ================= */
+const DICT = {
+ 'में':'mein','है':'hai','हैं':'hain','नहीं':'nahi','क्या':'kya','और':'aur','के':'ke','की':'ki','को':'ko','से':'se','पर':'par',
+ 'यह':'yeh','ये':'ye','वो':'wo','वह':'woh','आप':'aap','हम':'hum','मैं':'main','तुम':'tum','भी':'bhi','तो':'toh','कैसे':'kaise',
+ 'जो':'jo','कि':'ki','एक':'ek','अब':'ab','आज':'aaj','का':'ka','ही':'hi','था':'tha','थी':'thi','थे':'the','हो':'ho','कर':'kar',
+ 'करना':'karna','करें':'karein','करे':'kare','लिए':'liye','गया':'gaya','रहा':'raha','रही':'rahi','रहे':'rahe','सकते':'sakte',
+ 'अपने':'apne','अपनी':'apni','अपना':'apna','सब':'sab','बहुत':'bahut','कुछ':'kuch','दोस्तों':'doston','नमस्ते':'namaste',
+ 'इस':'is','उस':'us','यहां':'yahan','यहाँ':'yahan','वहां':'wahan','कौन':'kaun','क्यों':'kyun','कब':'kab','कहां':'kahan',
+ 'जब':'jab','तक':'tak','साथ':'saath','बाद':'baad','पहले':'pehle','मुझे':'mujhe','हमें':'humein','आपको':'aapko','उन्हें':'unhe',
+ 'तीन':'teen','दो':'do','चार':'chaar','पांच':'paanch','पाँच':'paanch','लोग':'log','काम':'kaam','पैसे':'paise','पैसा':'paisa',
+ 'वेबसाइट':'website','गूगल':'Google','यूट्यूब':'YouTube','इंस्टाग्राम':'Instagram','एसईओ':'SEO','वीडियो':'video','ऑनलाइन':'online',
+ 'मार्केटिंग':'marketing','डिजिटल':'digital','बिजनेस':'business','बिज़नेस':'business','कोर्स':'course','क्लास':'class','पेज':'page',
+ 'फेसबुक':'Facebook','कंटेंट':'content','रील':'reel','रील्स':'reels','फॉलोअर्स':'followers','लिंक':'link','सर्च':'search',
+ 'कीवर्ड':'keyword','कीवर्ड्स':'keywords','रैंक':'rank','रैंकिंग':'ranking','ट्रैफिक':'traffic','सेल':'sale','सेल्स':'sales',
+ 'प्रोडक्ट':'product','ऐप':'app','फोन':'phone','मोबाइल':'mobile','टिप्स':'tips','स्टेप':'step','एआई':'AI','चैनल':'channel',
+ 'सब्सक्राइब':'subscribe','लाइक':'like','शेयर':'share','कमेंट':'comment','ब्लॉग':'blog','पोस्ट':'post','ऐड':'ad','ऐड्स':'ads',
+ 'अमेज़न':'Amazon','अमेजन':'Amazon','फ्लिपकार्ट':'Flipkart','मीशो':'Meesho','ऑफर':'offer','फ्री':'free','जॉब':'job',
+ 'स्टूडेंट्स':'students','एकेडमी':'academy','ट्रेनिंग':'training','डेटा':'data','टूल':'tool','टूल्स':'tools','ऑडियंस':'audience',
+ 'ब्रांड':'brand','लीड':'lead','लीड्स':'leads','कस्टमर':'customer','ऑर्डर':'order','प्लेटफॉर्म':'platform','सेलर':'seller',
+ 'इंटरनेट':'internet','कंप्यूटर':'computer','लैपटॉप':'laptop','वॉट्सऐप':'WhatsApp','व्हाट्सएप':'WhatsApp','ईमेल':'email','स्किल':'skill'
+};
+const CONS = {'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+ 'त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh',
+ 'स':'s','ह':'h','ळ':'l','क़':'q','ख़':'kh','ग़':'g','ज़':'z','ड़':'d','ढ़':'rh','फ़':'f','य़':'y'};
+const NUKTA = {'क':'क़','ख':'ख़','ग':'ग़','ज':'ज़','ड':'ड़','ढ':'ढ़','फ':'फ़','य':'य़'};
+const VOW = {'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o','ऍ':'e'};
+const MATRA = {'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o','ॅ':'e'};
+const DIG = '०१२३४५६७८९';
+function romanWord(w){
+  if (DICT[w]) return DICT[w];
+  const chars = [...w], units = [];
+  for (let i = 0; i < chars.length; i++){
+    let c = chars[i];
+    if (chars[i+1] === '़' && NUKTA[c]){ c = NUKTA[c]; i++; }
+    if (CONS[c] !== undefined){ units.push({c:CONS[c], v:'a', inh:true, nas:''}); continue; }
+    const u = units[units.length-1];
+    if (MATRA[c] !== undefined && u){ u.v = MATRA[c]; u.inh = false; continue; }
+    if (c === '्' && u){ u.v = ''; u.inh = false; continue; }
+    if ((c === 'ं' || c === 'ँ') && u){ u.nas = 'n'; continue; }
+    if (c === 'ः'){ if (u) u.nas += 'h'; continue; }
+    if (VOW[c] !== undefined){ units.push({c:'', v:VOW[c], inh:false, nas:''}); continue; }
+    const d = DIG.indexOf(c); if (d >= 0){ units.push({c:String(d), v:'', inh:false, nas:''}); continue; }
+    if (c === '़') continue;
+    units.push({c, v:'', inh:false, nas:''});
+  }
+  const n = units.length;
+  if (n > 1 && units[n-1].inh && !units[n-1].nas){ units[n-1].v = ''; units[n-1].del = true; }
+  for (let i = n - 2; i >= 1; i--){
+    const u = units[i], p = units[i-1], nx = units[i+1];
+    if (u.inh && !u.nas && !u.del && p.v && !p.del && nx.c && nx.v && !nx.del){ u.v = ''; u.del = true; }
+  }
+  return units.map((u, i) => {
+    let nas = u.nas;
+    if (nas.startsWith('n') && units[i+1] && /^(p|b|bh|m)$/.test(units[i+1].c)) nas = 'm' + nas.slice(1);
+    return u.c + u.v + nas;
+  }).join('').replace(/aa$/, 'a').replace(/ee$/, 'i').replace(/een$/, 'in');
+}
+function toHinglish(text){
+  return text.replace(/।/g, '.').split(/(\s+)/).map(tok => {
+    const m = tok.match(/^([^ऀ-ॿ]*)([ऀ-ॿ]+)([^ऀ-ॿ]*)$/);
+    return m ? m[1] + romanWord(m[2]) + m[3] : tok;
+  }).join('');
+}
+
+/* ================= languages ================= */
+// value → [whisper language, task, post-processing]
+const LANGS = {
+  hinglish:['hindi','transcribe','roman'], hindi:['hindi','transcribe',''], english:['english','transcribe',''],
+  'hi-en':['hindi','translate',''], auto:['auto','transcribe',''],
+  punjabi:['punjabi','transcribe',''], marathi:['marathi','transcribe',''], gujarati:['gujarati','transcribe',''],
+  bengali:['bengali','transcribe',''], tamil:['tamil','transcribe',''], telugu:['telugu','transcribe',''],
+  kannada:['kannada','transcribe',''], malayalam:['malayalam','transcribe',''], urdu:['urdu','transcribe',''],
+  nepali:['nepali','transcribe',''], arabic:['arabic','transcribe',''], spanish:['spanish','transcribe',''],
+  french:['french','transcribe',''], german:['german','transcribe',''], portuguese:['portuguese','transcribe',''],
+  russian:['russian','transcribe',''], indonesian:['indonesian','transcribe',''], japanese:['japanese','transcribe',''],
+  korean:['korean','transcribe',''], chinese:['chinese','transcribe','']
+};
+
+/* ================= fonts ================= */
+const FONTS = [
+  ['Baloo 2|800','Baloo 2 · Hindi+Eng'],['Poppins|800','Poppins · Hindi+Eng'],['Mukta|800','Mukta · Hindi+Eng'],['Hind|700','Hind · Hindi+Eng'],
+  ['Teko|600','Teko · Hindi+Eng'],['Rajdhani|700','Rajdhani · Hindi+Eng'],['Khand|700','Khand · Hindi+Eng'],['Yatra One|400','Yatra One · Hindi+Eng'],
+  ['Rozha One|400','Rozha One · Hindi+Eng'],['Kalam|700','Kalam · Hindi+Eng'],['Amita|700','Amita · Hindi+Eng'],['Laila|700','Laila · Hindi+Eng'],
+  ['Eczar|800','Eczar · Hindi+Eng'],['Palanquin Dark|700','Palanquin Dark · Hindi+Eng'],['Kurale|400','Kurale · Hindi+Eng'],
+  ['Tiro Devanagari Hindi|400','Tiro Devanagari · Hindi+Eng'],
+  ['Anton|400','Anton · English only'],['Bebas Neue|400','Bebas Neue · English only'],['Montserrat|900','Montserrat · English only'],
+  ['Oswald|700','Oswald · English only'],['Bangers|400','Bangers · English only'],['Pacifico|400','Pacifico · English only'],
+  ['Righteous|400','Righteous · English only'],['Permanent Marker|400','Permanent Marker · English only']
+];
+const fontReady = {};
+function loadFont(f){
+  if (fontReady[f]) return fontReady[f];
+  const [fam, w] = f.split('|');
+  return fontReady[f] = document.fonts.load(`${w} 40px "${fam}"`, 'अ Aa').catch(() => {});
+}
+
+/* ================= style model + 100 presets ================= */
+const BASE = {font:'Baloo 2|800', italic:false, size:6.5, ls:0, upper:true, pos:72, maxW:86,
+  fill:'solid', c1:'#ffffff', c2:'#ffffff', dir:'v', strokeW:14, strokeC:'#000000',
+  shB:0, shY:0, shA:70, shC:'#000000', glow:0, glowC:'#00e5ff',
+  bgMode:'none', bgFill:'solid', bg1:'#000000', bg2:'#000000', bgA:70, radius:30, pad:30,
+  hiMode:'none', hiC:'#ffd400', hiT:'#ffffff', anim:'none', tilt:0};
+const PRE = []; const mk = (name, cat, o) => PRE.push({id:'p'+PRE.length, name, cat, s:{...BASE, ...o}});
+const cyc = (arr, i) => arr[i % arr.length];
+
+mk('Classic White','normal',{});
+mk('Yellow Bold','normal',{c1:'#ffd400'});
+mk('Black on White','normal',{c1:'#111111', strokeC:'#ffffff'});
+mk('Teko Tall','normal',{font:'Teko|600', size:7.5, strokeW:10});
+mk('Bebas Clean','normal',{font:'Bebas Neue|400', size:7.5, strokeW:10, ls:3});
+mk('Anton Heavy','normal',{font:'Anton|400', strokeW:18});
+mk('Soft Shadow','normal',{font:'Hind|700', upper:false, strokeW:0, shB:30, shY:8, shA:85});
+mk('Handwritten','normal',{font:'Kalam|700', upper:false, strokeW:10});
+mk('Rozha Classic','normal',{font:'Rozha One|400', upper:false, strokeW:12});
+mk('Desi Bold','normal',{font:'Yatra One|400', upper:false, c1:'#ffe9a8', strokeW:14});
+mk('Marker','normal',{font:'Permanent Marker|400', upper:false, strokeW:12});
+mk('Comic','normal',{font:'Bangers|400', strokeW:22, tilt:-3, ls:4});
+mk('Montserrat Black','normal',{font:'Montserrat|900', strokeW:12, ls:2});
+mk('Oswald News','normal',{font:'Oswald|700', strokeW:0, shB:22, shY:6, shA:90});
+mk('Calligraphy','normal',{font:'Amita|700', upper:false, strokeW:8, c1:'#fff4d6'});
+
+const GRADS = [['Sunset','#ff7a18','#ffd200'],['Ocean','#00c6ff','#0072ff'],['Fire','#f83600','#f9d423'],['Mint','#43e97b','#38f9d7'],
+ ['Royal','#c084fc','#6d28d9'],['Peach','#ffb199','#ff0844'],['Lime','#d4fc79','#96e6a1'],['Candy','#f093fb','#f5576c'],
+ ['Gold','#fff3b0','#f7971e'],['Ice','#ffffff','#9fd3ff'],['Tiranga','#ff9933','#22c55e'],['Aqua','#80d0c7','#13a4c8'],
+ ['Berry','#c471f5','#fa71cd'],['Flame','#ff512f','#dd2476'],['Sky','#c2e9fb','#a1c4fd'],['Grape','#a78bfa','#2575fc'],
+ ['Rose Gold','#ffe1d0','#e8a87c'],['Sunrise','#fdc830','#f37335'],['Emerald','#38ef7d','#11998e'],['Chrome','#ffffff','#9ca3af']];
+GRADS.forEach(([n, a, b], i) => mk('Gradient · ' + n, 'gradient', {fill:'gradient', c1:a, c2:b,
+  dir:cyc(['v','h','d','v'], i), font:cyc(['Baloo 2|800','Poppins|800','Anton|400','Montserrat|900','Teko|600'], i),
+  strokeW:cyc([12,10,14,0], i), shB:i % 4 === 3 ? 30 : 0, shY:i % 4 === 3 ? 8 : 0, anim:cyc(['none','fade','zoom','slide'], i)}));
+
+const HIS = [['Yellow','#ffd400'],['Green','#22c55e'],['Cyan','#00e5ff'],['Pink','#ff3d7f'],['Orange','#ff7a00'],['Purple','#a855f7'],
+ ['Red','#ef4444'],['Lime','#a3e635'],['Gold','#facc15'],['Sky','#38bdf8'],['Peach','#fb923c'],['Magenta','#e879f9'],
+ ['Teal','#14b8a6'],['Coral','#fb7185'],['Lemon','#fde047']];
+HIS.forEach(([n, c], i) => mk('Highlight · ' + n, 'highlight', {hiMode:'color', hiC:c,
+  font:cyc(['Baloo 2|800','Poppins|800','Montserrat|900','Anton|400','Mukta|800'], i), anim:cyc(['none','fade','slide'], i), strokeW:cyc([16,14,18], i)}));
+
+const PILLS = [['Orange','#e8730c','#ffffff'],['Yellow','#ffd400','#111111'],['Pink','#ff3d7f','#ffffff'],['Blue','#2563eb','#ffffff'],
+ ['Green','#16a34a','#ffffff'],['Purple','#7c3aed','#ffffff'],['Red','#dc2626','#ffffff'],['White','#ffffff','#111111'],
+ ['Black','#111111','#ffffff'],['Cyan','#06b6d4','#ffffff'],['Lime','#a3e635','#111111'],['Coral','#fb7185','#ffffff']];
+PILLS.forEach(([n, c, t], i) => mk('Pill · ' + n, 'pill', {hiMode:'pill', hiC:c, hiT:t, strokeW:8,
+  upper:i % 2 === 0, font:cyc(['Poppins|800','Baloo 2|800','Montserrat|900'], i), anim:cyc(['none','zoom'], i)}));
+
+const KARA = [['Green','#22c55e'],['Yellow','#ffd400'],['Cyan','#00e5ff'],['Pink','#ff3d7f'],['Orange','#ff7a00'],
+ ['Purple','#c084fc'],['Red','#f87171'],['Gold','#fbbf24'],['Blue','#60a5fa'],['Mint','#5eead4']];
+KARA.forEach(([n, c], i) => mk('Karaoke · ' + n, 'karaoke', {hiMode:'karaoke', hiC:c, c1:i % 2 ? '#ffffff' : '#e5e7eb',
+  font:cyc(['Baloo 2|800','Poppins|800','Teko|600','Rajdhani|700','Anton|400'], i), size:i % 5 === 2 ? 7.5 : 6.5, strokeW:14}));
+
+const POPS = [['Pink','#ff3d7f','Anton|400'],['Yellow','#ffd400','Bangers|400'],['Green','#22c55e','Baloo 2|800'],['Cyan','#00e5ff','Montserrat|900'],
+ ['Orange','#ff7a00','Poppins|800'],['Red','#ef4444','Bebas Neue|400'],['Purple','#a855f7','Righteous|400'],['Gold','#facc15','Yatra One|400']];
+POPS.forEach(([n, c, f], i) => mk('Pop · ' + n, 'pop', {hiMode:'pop', hiC:c, font:f, strokeW:18, anim:cyc(['bounce','zoom','none','bounce'], i), tilt:i % 3 === 1 ? -2 : 0}));
+
+const NEON = [['Cyan','#00e5ff','#eafffe'],['Pink','#ff2bd6','#ffe6fa'],['Green','#39ff14','#eaffe4'],['Orange','#ff8a00','#fff1e0'],
+ ['Purple','#b026ff','#f3e6ff'],['Blue','#2b6bff','#e6eeff'],['Red','#ff1744','#ffe5ea'],['Yellow','#ffe600','#fffbe0'],
+ ['Ice','#7dd3fc','#ffffff'],['Lime','#c6ff00','#f7ffe0']];
+NEON.forEach(([n, g, t], i) => mk('Neon · ' + n, 'neon', {glow:70, glowC:g, c1:t, strokeW:4, strokeC:'#000000',
+  hiMode:'color', hiC:g, font:cyc(['Teko|600','Rajdhani|700','Righteous|400','Bebas Neue|400','Khand|700'], i), size:7.5, anim:cyc(['fade','none'], i)}));
+
+mk('TV Subtitle','box',{font:'Mukta|800', upper:false, strokeW:0, bgMode:'block', bg1:'#000000', bgA:72, radius:20});
+mk('Line Box','box',{font:'Hind|700', upper:false, strokeW:0, bgMode:'line', bg1:'#000000', bgA:80, radius:15});
+mk('Word Blocks','box',{font:'Poppins|800', strokeW:0, c1:'#111111', bgMode:'word', bg1:'#ffd400', bgA:100, radius:15, pad:20});
+mk('Orange Box','box',{font:'Baloo 2|800', strokeW:0, bgMode:'block', bg1:'#e8730c', bgA:95, radius:35});
+mk('White Card','box',{font:'Mukta|800', upper:false, strokeW:0, c1:'#111111', bgMode:'block', bg1:'#ffffff', bgA:95, radius:40, hiMode:'color', hiC:'#e8730c'});
+mk('Glass Box','box',{font:'Poppins|800', upper:false, strokeW:0, bgMode:'block', bg1:'#ffffff', bgA:25, radius:40, shB:20, shY:4});
+mk('Breaking News','box',{font:'Oswald|700', strokeW:0, bgMode:'line', bg1:'#e11d48', bgA:100, radius:0, ls:2});
+mk('Gradient Box · Sunset','box',{font:'Baloo 2|800', strokeW:0, bgMode:'block', bgFill:'gradient', bg1:'#ff7a18', bg2:'#ff0844', bgA:100, radius:40});
+mk('Gradient Box · Ocean','box',{font:'Poppins|800', strokeW:0, bgMode:'block', bgFill:'gradient', bg1:'#00c6ff', bg2:'#0072ff', bgA:100, radius:40, hiMode:'underline', hiC:'#ffffff'});
+mk('Gradient Box · Royal','box',{font:'Montserrat|900', strokeW:0, bgMode:'line', bgFill:'gradient', bg1:'#8e2de2', bg2:'#4a00e0', bgA:100, radius:20, hiMode:'color', hiC:'#ffd400'});
+
+const CATS = [['all','Sabhi'],['normal','Normal'],['gradient','Gradient'],['highlight','Highlight'],['pill','Pill'],['karaoke','Karaoke'],['pop','Pop'],['neon','Neon'],['box','Box'],['mine','Mere styles']];
+let mine = []; try { mine = JSON.parse(store.get('dfa-cap-styles') || '[]'); } catch (e) { mine = []; }
+let style = {...PRE[0].s}, curId = PRE[0].id, curName = PRE[0].name, curCat = 'all';
+
+/* video extras: aspect, quality, progress bar, headline, logo */
+const X = {aspect:'orig', quality:720, bar:false, barC:'#e8730c', head:'', headC:'#111111', headBg:'#ffd400', logo:null, logoPos:'tr', logoSize:16, logoA:90};
+
+/* ================= drawing ================= */
+function rgba(hex, a){ const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+function roundRect(ctx, x, y, w, h, r){
+  r = Math.max(0, Math.min(r, h/2, w/2));
+  ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+function grad(ctx, dir, a, b, x, y, w, h){
+  const g = dir === 'h' ? ctx.createLinearGradient(x, 0, x + w, 0) : dir === 'd' ? ctx.createLinearGradient(x, y, x + w, y + h) : ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, a); g.addColorStop(1, b); return g;
+}
+function drawCaption(ctx, w, h, cap, t, S){
+  if (!cap || !cap.t.trim()) return;
+  const [fam, wt] = S.font.split('|');
+  const px = Math.max(6, Math.round(Math.min(w, h) * S.size / 100));
+  ctx.font = `${S.italic ? 'italic ' : ''}${wt} ${px}px "${fam}", "Baloo 2", "Mukta", system-ui, sans-serif`;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = (S.ls * px / 100) + 'px';
+  ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const rawWords = cap.t.trim().split(/\s+/);
+  const words = rawWords.map(wd => ({kw:/\*/.test(wd), t:(S.upper ? wd.toUpperCase() : wd).replace(/\*/g, '')})).filter(wd => wd.t);
+  if (!words.length) return;
+  const prog = Math.max(0, Math.min(0.999, (t - cap.s) / Math.max(0.01, cap.e - cap.s)));
+  const active = Math.floor(prog * words.length);
+  const space = ctx.measureText(' ').width * (S.hiMode === 'pop' || S.bgMode === 'word' ? 1.7 : 1.05);
+  const maxW = w * S.maxW / 100;
+  const lines = [[]]; let lw = 0;
+  words.forEach((wd, i) => {
+    const ww = ctx.measureText(wd.t).width;
+    if (lines[lines.length-1].length && lw + space + ww > maxW){ lines.push([]); lw = 0; }
+    const line = lines[lines.length-1]; lw += (line.length ? space : 0) + ww; line.push({t:wd.t, kw:wd.kw, w:ww, i}); line.width = lw;
+  });
+  const lh = px * (/Teko|Bebas|Anton|Oswald|Khand/.test(fam) ? 1.15 : 1.32) * (S.bgMode === 'line' || S.bgMode === 'word' ? 1.12 : 1);
+  const total = lh * lines.length, bw = Math.max(...lines.map(l => l.width)), pad = px * S.pad / 100;
+  const cy = h * S.pos / 100;
+  const a = Math.max(0, Math.min(1, (t - cap.s) / 0.25)), e = 1 - Math.pow(1 - a, 3);
+
+  ctx.save();
+  ctx.translate(w / 2, cy);
+  if (S.tilt) ctx.rotate(S.tilt * Math.PI / 180);
+  if (S.anim === 'fade') ctx.globalAlpha = e;
+  if (S.anim === 'slide'){ ctx.translate(0, (1 - e) * px * 0.9); ctx.globalAlpha = e; }
+  if (S.anim === 'zoom'){ const k = 0.6 + 0.4 * e; ctx.scale(k, k); ctx.globalAlpha = e; }
+  if (S.anim === 'bounce'){ const k = 0.7 + 0.3 * e + 0.2 * Math.sin(e * Math.PI); ctx.scale(k, k); }
+  const top = -total / 2;
+
+  if (S.bgMode !== 'none'){
+    const fillBg = (x, y, ww, hh) => {
+      ctx.save(); ctx.globalAlpha *= S.bgA / 100;
+      ctx.fillStyle = S.bgFill === 'gradient' ? grad(ctx, 'h', S.bg1, S.bg2, x, y, ww, hh) : S.bg1;
+      roundRect(ctx, x, y, ww, hh, px * S.radius / 100); ctx.fill(); ctx.restore();
+    };
+    ctx.save();
+    if (S.shB){ ctx.shadowColor = rgba(S.shC, S.shA / 100); ctx.shadowBlur = px * S.shB / 100; ctx.shadowOffsetY = px * S.shY / 100; }
+    if (S.bgMode === 'block') fillBg(-bw / 2 - pad, top - pad * 0.6, bw + pad * 2, total + pad * 1.2);
+    lines.forEach((line, li) => {
+      const ly = top + li * lh;
+      if (S.bgMode === 'line') fillBg(-line.width / 2 - pad, ly + lh * 0.06, line.width + pad * 2, lh * 0.9);
+      if (S.bgMode === 'word'){ let x = -line.width / 2; line.forEach(wd => {
+        if (S.anim !== 'type' || wd.i <= active) fillBg(x - pad * 0.6, ly + lh * 0.08, wd.w + pad * 1.2, lh * 0.86); x += wd.w + space; }); }
+    });
+    ctx.restore();
+  }
+
+  lines.forEach((line, li) => {
+    const y = top + li * lh + lh / 2;
+    let x = -line.width / 2;
+    const fillG = S.fill === 'gradient'
+      ? (S.dir === 'v' ? grad(ctx, 'v', S.c1, S.c2, 0, y - px * 0.55, 0, px * 1.1) : grad(ctx, S.dir, S.c1, S.c2, -bw / 2, top, bw, total))
+      : S.c1;
+    line.forEach(wd => {
+      if (S.anim === 'type' && wd.i > active){ x += wd.w + space; return; }
+      const on = wd.i === active;
+      ctx.save();
+      if (S.hiMode === 'pop' && on){ const cx = x + wd.w / 2; ctx.translate(cx, y); ctx.scale(1.24, 1.24); ctx.translate(-cx, -y); }
+      if (S.hiMode === 'pill' && on){ ctx.fillStyle = S.hiC; roundRect(ctx, x - px * 0.2, y - px * 0.62, wd.w + px * 0.4, px * 1.2, px * 0.26); ctx.fill(); }
+      if (S.hiMode === 'underline' && on){ ctx.fillStyle = S.hiC; roundRect(ctx, x, y + px * 0.5, wd.w, px * 0.12, px * 0.06); ctx.fill(); }
+      const useHi = wd.kw || (on && (S.hiMode === 'color' || S.hiMode === 'pop')) || (S.hiMode === 'karaoke' && wd.i <= active);
+      const pillOn = S.hiMode === 'pill' && on;
+      const fs = pillOn ? S.hiT : useHi ? S.hiC : fillG;
+      const shadow = () => { if (S.shB || S.shY){ ctx.shadowColor = rgba(S.shC, S.shA / 100); ctx.shadowBlur = px * S.shB / 100; ctx.shadowOffsetY = px * S.shY / 100; } };
+      const noShadow = () => { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; };
+      if (S.strokeW && !pillOn){
+        if (S.bgMode === 'none') shadow();
+        ctx.lineWidth = px * S.strokeW / 100; ctx.strokeStyle = S.strokeC; ctx.strokeText(wd.t, x, y); noShadow();
+      } else if (S.bgMode === 'none' && !pillOn) shadow();
+      if (S.glow){ ctx.shadowColor = useHi ? S.hiC : S.glowC; ctx.shadowBlur = px * S.glow / 100 * (on ? 1.3 : 1); ctx.shadowOffsetY = 0; }
+      ctx.fillStyle = fs; ctx.fillText(wd.t, x, y);
+      if (S.glow) ctx.fillText(wd.t, x, y);
+      ctx.restore();
+      x += wd.w + space;
+    });
+  });
+  ctx.restore();
+}
+
+/* full frame: video (fitted to the chosen shape), headline, caption, progress bar, logo */
+function drawFrame(ctx, W, H, src, t, dur, S, E){
+  ctx.save();
+  if (src && src.videoWidth){
+    const vr = src.videoWidth / src.videoHeight, r = W / H;
+    if (Math.abs(vr - r) < 0.01) ctx.drawImage(src, 0, 0, W, H);
+    else {
+      const cw = vr > r ? H * vr : W, ch = vr > r ? H : W / vr;
+      ctx.filter = 'blur(' + Math.round(Math.min(W, H) / 30) + 'px) brightness(0.7)';
+      ctx.drawImage(src, (W - cw) / 2 - 20, (H - ch) / 2 - 20, cw + 40, ch + 40);
+      ctx.filter = 'none';
+      const fw = vr > r ? W : H * vr, fh = vr > r ? W / vr : H;
+      ctx.drawImage(src, (W - fw) / 2, (H - fh) / 2, fw, fh);
+    }
+  } else {
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2b3a67'); g.addColorStop(.55, '#14213d'); g.addColorStop(1, '#7a3e12');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+  if (E.head && E.head.trim()){
+    const [fam, wt] = S.font.split('|');
+    const px = Math.round(Math.min(W, H) * S.size * 0.85 / 100);
+    ctx.save(); ctx.font = `${wt} ${px}px "${fam}", "Baloo 2", "Mukta", sans-serif`; ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    const txt = E.head.trim(), tw = Math.min(ctx.measureText(txt).width, W * 0.9);
+    const y = H * 0.11;
+    ctx.fillStyle = E.headBg; roundRect(ctx, (W - tw) / 2 - px * 0.5, y - px * 0.72, tw + px, px * 1.44, px * 0.3); ctx.fill();
+    ctx.fillStyle = E.headC; ctx.textAlign = 'center'; ctx.fillText(txt, W / 2, y, W * 0.9);
+    ctx.restore();
+  }
+  drawCaption(ctx, W, H, capAt(t), t, S);
+  if (E.bar && dur){
+    const bh = Math.max(4, Math.round(H * 0.008));
+    ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(0, H - bh, W, bh);
+    ctx.fillStyle = E.barC; ctx.fillRect(0, H - bh, W * Math.min(1, t / dur), bh);
+  }
+  if (E.logo){
+    const lw = W * E.logoSize / 100, lh = lw * E.logo.height / E.logo.width, m = Math.min(W, H) * 0.04;
+    const x = E.logoPos.includes('l') ? m : W - lw - m, y = E.logoPos.includes('t') ? m : H - lh - m - (E.bar ? H * 0.01 : 0);
+    ctx.save(); ctx.globalAlpha = E.logoA / 100; ctx.drawImage(E.logo, x, y, lw, lh); ctx.restore();
+  }
+}
+
+/* ================= captions state ================= */
+const SAMPLE = [
+  {s:0.0, e:1.6, t:'आज सीखेंगे SEO के'},
+  {s:1.6, e:3.2, t:'तीन सबसे आसान tips'},
+  {s:3.2, e:4.9, t:'जिससे वेबसाइट Google पर'},
+  {s:4.9, e:6.5, t:'पहले पेज पर आए'}
+];
+const exampleCaps = () => SAMPLE.map(c => ({...c, t: LANGS[$('lang').value][2] === 'roman' ? toHinglish(c.t) : c.t}));
+let caps = exampleCaps(), isExample = true, raw = null, file = null, url = null, wpc = 4;
+const capAt = t => caps.find(c => t >= c.s && t < c.e);
+
+/* ---------- undo / redo + autosave ---------- */
+let hist = [], fut = [];
+function snap(){ hist.push(JSON.stringify(caps)); if (hist.length > 100) hist.shift(); fut = []; updUndo(); }
+function updUndo(){ $('undo').disabled = !hist.length; $('redo').disabled = !fut.length; }
+function undo(){ if (!hist.length) return; fut.push(JSON.stringify(caps)); caps = JSON.parse(hist.pop()); renderList(); updUndo(); autosave(); }
+function redo(){ if (!fut.length) return; hist.push(JSON.stringify(caps)); caps = JSON.parse(fut.pop()); renderList(); updUndo(); autosave(); }
+let saveT = null;
+function autosave(){
+  if (isExample) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => store.set('cs-project', JSON.stringify({caps, style, styleName:curName, wpc, lang:$('lang').value, name:file ? file.name : '', at:Date.now()})), 600);
+}
+function offerRestore(){
+  let p; try { p = JSON.parse(store.get('cs-project') || 'null'); } catch (e) { p = null; }
+  if (!p || !p.caps || !p.caps.length) return;
+  $('restoreText').textContent = `Pichla project mila: ${p.name || 'video'} · ${p.caps.length} captions. Wahi video dobara upload karke continue karein.`;
+  $('restore').hidden = false;
+  $('restoreYes').onclick = () => {
+    snap(); caps = p.caps; isExample = false; style = {...BASE, ...p.style}; curName = p.styleName || 'Saved style';
+    wpc = p.wpc || 4; $('wpc').value = wpc; $('wpcv').textContent = wpc; if (p.lang && LANGS[p.lang]) $('lang').value = p.lang;
+    $('curName').textContent = curName; setControls(); loadFont(style.font); renderList(); $('restore').hidden = true;
+  };
+  $('restoreNo').onclick = () => { store.del('cs-project'); $('restore').hidden = true; };
+}
+
+/* ================= preview ================= */
+let demoT0 = performance.now(), demoPlay = true, demoAt = 0, lastActive = -2;
+const aspectRatio = () => {
+  if (X.aspect !== 'orig'){ const [a, b] = X.aspect.split(':').map(Number); return a / b; }
+  return video.videoWidth ? video.videoWidth / video.videoHeight : 9 / 16;
+};
+function curTime(){
+  if (url) return video.currentTime;
+  const end = (caps.length ? caps[caps.length-1].e : 1) + 0.6;
+  if (demoPlay) demoAt = ((performance.now() - demoT0) / 1000) % end;
+  return demoAt;
+}
+function duration(){ return url ? (video.duration || 0) : (caps.length ? caps[caps.length-1].e + 0.6 : 1); }
+function frame(){
+  const r = aspectRatio();
+  const want = r.toFixed(4);
+  if (stage.dataset.r !== want){ stage.dataset.r = want; stage.style.aspectRatio = String(r); }
+  const box = view.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
+  const cap = 1400; if (Math.max(W, H) > cap){ const k = cap / Math.max(W, H); W = Math.round(W * k); H = Math.round(H * k); }
+  if (view.width !== W || view.height !== H){ view.width = W; view.height = H; }
+  const t = curTime(), d = duration();
+  if (W && H) drawFrame(view.getContext('2d'), W, H, url ? video : null, t, d, style, X);
+  $('seek').value = d ? Math.round(t / d * 1000) : 0;
+  $('ptime').textContent = `${fmtS(t)} / ${fmtS(d)}`;
+  $('play').textContent = (url ? video.paused : !demoPlay) ? '▶' : '❚❚';
+  $('play').setAttribute('aria-label', (url ? video.paused : !demoPlay) ? 'Play' : 'Pause');
+  const c = capAt(t), idx = c ? caps.indexOf(c) : -1;
+  if (idx !== lastActive){
+    document.querySelectorAll('.cap.on').forEach(el => el.classList.remove('on'));
+    const el = document.querySelector(`.cap[data-i="${idx}"]`);
+    if (el){ el.classList.add('on'); if (url && !video.paused) el.scrollIntoView({block:'nearest'}); }
+    lastActive = idx;
+  }
+  requestAnimationFrame(frame);
+}
+function togglePlay(){
+  if (url){ video.paused ? video.play() : video.pause(); }
+  else { if (demoPlay){ demoPlay = false; } else { demoT0 = performance.now() - demoAt * 1000; demoPlay = true; } }
+}
+$('play').addEventListener('click', togglePlay);
+$('seek').addEventListener('input', e => {
+  const t = e.target.value / 1000 * duration();
+  if (url) video.currentTime = t; else { demoPlay = false; demoAt = t; }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (e.code === 'Space'){ e.preventDefault(); togglePlay(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y'){ e.preventDefault(); redo(); }
+});
+
+/* ================= gallery ================= */
+const THUMB_CAP = {s:0, e:3, t:'आज SEO seekho'};
+function allStyles(){ return PRE.concat(mine.map((m, i) => ({id:'m'+i, name:m.name, cat:'mine', s:{...BASE, ...m.s}}))); }
+function renderChips(){
+  const list = allStyles();
+  $('chips').innerHTML = CATS.map(([k, n]) => {
+    const c = k === 'all' ? PRE.length : list.filter(p => p.cat === k).length;
+    return `<button class="chip" data-c="${k}" aria-pressed="${k === curCat}">${n}<span>${c}</span></button>`;
+  }).join('');
+}
+function drawThumb(cv, s){
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2b3a67'); g.addColorStop(1, '#5a2e10');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  drawCaption(ctx, W, H, THUMB_CAP, 1.5, {...s, size:s.size * 2.3, pos:52, maxW:94});
+}
+function renderGallery(){
+  const list = allStyles().filter(p => curCat === 'all' ? p.cat !== 'mine' : p.cat === curCat);
+  const gal = $('gallery'); gal.innerHTML = '';
+  if (!list.length){ gal.innerHTML = '<div class="empty" style="grid-column:1/-1">Abhi koi saved style nahi. Neeche customize karke "Mera style save karein" dabayein.</div>'; return; }
+  list.forEach(p => {
+    const b = document.createElement('button'); b.className = 'gs'; b.dataset.id = p.id; b.setAttribute('aria-pressed', String(p.id === curId)); b.title = p.name;
+    const cv = document.createElement('canvas'); cv.width = 320; cv.height = 180;
+    const sp = document.createElement('span'); sp.textContent = p.name;
+    b.append(cv, sp); gal.appendChild(b);
+    drawThumb(cv, p.s); loadFont(p.s.font).then(() => drawThumb(cv, p.s));
+  });
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; curCat = b.dataset.c; renderChips(); renderGallery(); });
+$('gallery').addEventListener('click', e => { const b = e.target.closest('.gs'); if (b) pick(b.dataset.id); });
+function pick(id){
+  const p = allStyles().find(x => x.id === id); if (!p) return;
+  style = {...BASE, ...p.s}; curId = id; curName = p.name; $('curName').textContent = p.name;
+  document.querySelectorAll('.gs').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.id === id)));
+  loadFont(style.font); setControls(); autosave();
+}
+$('rand').addEventListener('click', () => {
+  const p = PRE[Math.floor(Math.random() * PRE.length)];
+  if (curCat !== 'all'){ curCat = 'all'; renderChips(); renderGallery(); }
+  pick(p.id); const el = document.querySelector(`.gs[data-id="${p.id}"]`); if (el) el.scrollIntoView({block:'nearest'});
+});
+
+/* ================= customize panel ================= */
+const CTRL = [
+  ['Text aur Font', [['font','select',FONTS,0,0,'Font'],['size','range',3,12,0.5,'Size'],['ls','range',-5,30,1,'Letter spacing'],['pos','range',10,92,1,'Position (upar–neeche)'],['maxW','range',40,95,1,'Line ki chaudai'],['upper','check','CAPITAL letters'],['italic','check','Italic']]],
+  ['Text ka rang', [['fill','select',[['solid','Ek rang'],['gradient','Gradient']],0,0,'Type'],['c1','color','Color 1'],['c2','color','Color 2 (gradient)'],['dir','select',[['v','Upar se neeche'],['h','Left se right'],['d','Tircha']],0,0,'Gradient disha']]],
+  ['Outline', [['strokeW','range',0,35,1,'Motai'],['strokeC','color','Outline color']]],
+  ['Shadow', [['shB','range',0,80,1,'Blur'],['shY','range',-20,40,1,'Neeche shift'],['shA','range',0,100,1,'Gehraai'],['shC','color','Shadow color']]],
+  ['Glow', [['glow','range',0,120,1,'Glow'],['glowC','color','Glow color']]],
+  ['Background', [['bgMode','select',[['none','Kuch nahi'],['block','Poora box'],['line','Har line'],['word','Har word']],0,0,'Kahan'],['bgFill','select',[['solid','Ek rang'],['gradient','Gradient']],0,0,'Type'],['bg1','color','Color 1'],['bg2','color','Color 2 (gradient)'],['bgA','range',0,100,1,'Opacity'],['radius','range',0,60,1,'Golai'],['pad','range',10,80,1,'Padding']]],
+  ['Bolta hua word (highlight)', [['hiMode','select',[['none','Off'],['color','Rang badle'],['pill','Patti'],['underline','Underline'],['karaoke','Karaoke'],['pop','Pop (bada)']],0,0,'Highlight style'],['hiC','color','Highlight color'],['hiT','color','Patti pe text']]],
+  ['Animation', [['anim','select',[['none','Koi nahi'],['fade','Fade in'],['slide','Neeche se'],['zoom','Zoom'],['bounce','Bounce'],['type','Word-by-word']],0,0,'Entry'],['tilt','range',-12,12,1,'Tircha (degree)']]]
+];
+$('custom').innerHTML = CTRL.map(([title, fields], gi) => `<details class="grp-box"${gi === 0 ? ' open' : ''}><summary>${title}</summary><div class="grp">${
+  fields.map(([k, type, a, b, st, lab]) => {
+    const id = 'k-' + k;
+    if (type === 'select') return `<div class="field"><label for="${id}">${lab}</label><select id="${id}" data-k="${k}">${a.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`;
+    if (type === 'range') return `<div class="field"><label for="${id}">${lab}<output id="o-${k}"></output></label><input type="range" id="${id}" data-k="${k}" min="${a}" max="${b}" step="${st}"></div>`;
+    if (type === 'color') return `<div class="field"><label for="${id}">${a}</label><input type="color" id="${id}" data-k="${k}"></div>`;
+    return `<label class="check"><input type="checkbox" id="${id}" data-k="${k}"> ${a}</label>`;
+  }).join('')}</div></details>`).join('');
+function setControls(){
+  document.querySelectorAll('#custom [data-k]').forEach(el => {
+    const k = el.dataset.k;
+    if (el.type === 'checkbox') el.checked = !!style[k]; else el.value = style[k];
+    const o = $('o-' + k); if (o) o.textContent = style[k];
+  });
+}
+$('custom').addEventListener('input', e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  style[k] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value;
+  const o = $('o-' + k); if (o) o.textContent = el.value;
+  if (k === 'font') loadFont(style.font);
+  if (!curName.endsWith('(custom)')){ curName += ' (custom)'; $('curName').textContent = curName; }
+  autosave();
+});
+$('saveStyle').addEventListener('click', () => {
+  const name = 'Mera style ' + (mine.length + 1);
+  mine.push({name, s:{...style}});
+  const ok = store.set('dfa-cap-styles', JSON.stringify(mine));
+  $('saveMsg').textContent = ok ? `"${name}" save ho gaya. "Mere styles" me milega.` : `"${name}" is session ke liye save hua. Browser storage band hone se page band karne par hat jayega.`;
+  curId = 'm' + (mine.length - 1); curName = name; $('curName').textContent = name;
+  curCat = 'mine'; renderChips(); renderGallery();
+});
+
+/* ================= video extras ================= */
+$('aspect').addEventListener('change', e => X.aspect = e.target.value);
+$('quality').addEventListener('change', e => {
+  if (e.target.value === '1080' && !Pro.can('export-1080')){ e.target.value = '720'; Pro.upsell('1080p export'); return; }
+  X.quality = +e.target.value;
+});
+$('bar').addEventListener('change', e => X.bar = e.target.checked);
+$('barC').addEventListener('input', e => X.barC = e.target.value);
+$('head').addEventListener('input', e => X.head = e.target.value);
+$('headC').addEventListener('input', e => X.headC = e.target.value);
+$('headBg').addEventListener('input', e => X.headBg = e.target.value);
+$('logoPos').addEventListener('change', e => X.logoPos = e.target.value);
+$('logoSize').addEventListener('input', e => { X.logoSize = +e.target.value; $('o-logoSize').textContent = e.target.value; });
+$('logoFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!Pro.can('brand-logo')){ e.target.value = ''; Pro.upsell('Apna logo'); return; }
+  const img = new Image(); img.onload = () => { X.logo = img; $('logoClear').hidden = false; }; img.src = URL.createObjectURL(f);
+});
+$('logoClear').addEventListener('click', () => { X.logo = null; $('logoFile').value = ''; $('logoClear').hidden = true; });
+
+/* ================= time helpers ================= */
+const fmt = s => { const m = Math.floor(s/60); return `${m}:${(s - m*60).toFixed(2).padStart(5,'0')}`; };
+const fmtS = s => { s = Math.max(0, s || 0); const m = Math.floor(s/60); return `${m}:${String(Math.floor(s % 60)).padStart(2,'0')}`; };
+const parseT = v => { v = String(v).trim(); if (v.includes(':')){ const p = v.split(':').map(Number); return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1]; } return parseFloat(v); };
+const stamp = (s, sep) => { const ms = Math.round(s*1000); const h = Math.floor(ms/3600000), m = Math.floor(ms/60000)%60, se = Math.floor(ms/1000)%60, r = ms%1000;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(se).padStart(2,'0')}${sep}${String(r).padStart(3,'0')}`; };
+
+/* ================= caption list ================= */
+function renderList(){
+  const box = $('caps'); box.innerHTML = '';
+  $('exBadge').hidden = !isExample;
+  $('capCount').textContent = isExample ? '' : `${caps.length} captions`;
+  if (!caps.length){ box.innerHTML = '<div class="empty">Abhi captions nahi hain. Video upload karke "Auto captions banayein" dabayein, ya SRT file import karein.</div>'; return; }
+  caps.forEach((c, i) => {
+    const row = document.createElement('div'); row.className = 'cap'; row.dataset.i = i;
+    row.innerHTML = `<div class="times">
+        <input type="text" id="s${i}" aria-label="Start time" value="${fmt(c.s)}">
+        <input type="text" id="e${i}" aria-label="End time" value="${fmt(c.e)}"></div>
+      <textarea id="t${i}" rows="2" aria-label="Caption text"></textarea>
+      <div class="mini">
+        <button data-a="seek" title="Yahan jaayein" aria-label="Yahan jaayein">▶</button>
+        <button data-a="split" title="Do hisson me todein" aria-label="Todein">✂</button>
+        <button data-a="merge" title="Agle se jodein" aria-label="Agle se jodein">⇣</button>
+        <button data-a="add" title="Neeche naya caption" aria-label="Naya caption">+</button>
+        <button data-a="del" title="Hatayein" aria-label="Hatayein">✕</button></div>`;
+    row.querySelector('textarea').value = c.t;
+    box.appendChild(row);
+  });
+  lastActive = -2;
+}
+let editing = false;
+$('caps').addEventListener('focusin', e => { if (e.target.tagName === 'TEXTAREA') editing = false; });
+$('caps').addEventListener('input', e => {
+  const row = e.target.closest('.cap'); if (!row || e.target.tagName !== 'TEXTAREA') return;
+  if (!editing){ snap(); editing = true; }
+  caps[+row.dataset.i].t = e.target.value; isExample = false; $('exBadge').hidden = true; autosave();
+});
+$('caps').addEventListener('change', e => {
+  const row = e.target.closest('.cap'); if (!row || e.target.tagName !== 'INPUT') return; const c = caps[+row.dataset.i];
+  const v = parseT(e.target.value);
+  if (!isNaN(v)){ snap(); if (e.target.id[0] === 's') c.s = Math.max(0, v); else c.e = Math.max(c.s + 0.1, v); }
+  caps.sort((a, b) => a.s - b.s); renderList(); autosave();
+});
+$('caps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.cap').dataset.i; const c = caps[i], a = b.dataset.a;
+  if (a === 'seek'){ if (url) video.currentTime = c.s + 0.01; else { demoPlay = false; demoAt = c.s + 0.01; } return; }
+  snap();
+  if (a === 'del') caps.splice(i, 1);
+  if (a === 'add'){ const next = caps[i+1]; const s = c.e, e2 = next ? Math.max(s + 0.3, next.s) : s + 1.5; caps.splice(i+1, 0, {s, e:e2, t:'Naya caption'}); }
+  if (a === 'split'){
+    const w = c.t.trim().split(/\s+/); if (w.length < 2){ hist.pop(); updUndo(); return; }
+    const k = Math.ceil(w.length / 2), mid = +(c.s + (c.e - c.s) * k / w.length).toFixed(2);
+    caps.splice(i, 1, {s:c.s, e:mid, t:w.slice(0, k).join(' ')}, {s:mid, e:c.e, t:w.slice(k).join(' ')});
+  }
+  if (a === 'merge'){ const n = caps[i+1]; if (!n){ hist.pop(); updUndo(); return; } caps.splice(i, 2, {s:c.s, e:n.e, t:c.t + ' ' + n.t}); }
+  isExample = false; renderList(); autosave();
+});
+$('undo').addEventListener('click', undo);
+$('redo').addEventListener('click', redo);
+$('shiftM').addEventListener('click', () => { snap(); caps.forEach(c => { c.s = Math.max(0, +(c.s - 0.1).toFixed(2)); c.e = Math.max(c.s + 0.05, +(c.e - 0.1).toFixed(2)); }); renderList(); autosave(); });
+$('shiftP').addEventListener('click', () => { snap(); caps.forEach(c => { c.s = +(c.s + 0.1).toFixed(2); c.e = +(c.e + 0.1).toFixed(2); }); renderList(); autosave(); });
+$('doReplace').addEventListener('click', () => {
+  const f = $('findT').value; if (!f) return; const r = $('replT').value;
+  const re = new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); let n = 0;
+  snap(); caps.forEach(c => { c.t = c.t.replace(re, () => { n++; return r; }); });
+  if (!n){ hist.pop(); updUndo(); }
+  $('replMsg').textContent = n ? `${n} jagah badla gaya.` : `"${f}" kahin nahi mila.`;
+  renderList(); autosave();
+});
+
+/* ---------- auto emoji ---------- */
+const EMOJI = [
+  [/^(paisa|paise|money|income|kamai|कमाई|पैसा|पैसे|earning|earn)$/i,'💰'],[/^(love|pyaar|pyar|प्यार|dil|दिल)$/i,'❤️'],
+  [/^(fire|aag|आग|viral|hot)$/i,'🔥'],[/^(google|search|सर्च|गूगल)$/i,'🔍'],[/^(seo|growth|grow|ranking|rank|traffic|एसईओ|रैंकिंग)$/i,'📈'],
+  [/^(idea|tips|tip|टिप्स|trick|tricks)$/i,'💡'],[/^(time|samay|समय|waqt|वक्त)$/i,'⏰'],[/^(phone|mobile|फोन|मोबाइल)$/i,'📱'],
+  [/^(video|videos|वीडियो|reel|reels|रील|रील्स)$/i,'🎥'],[/^(youtube|यूट्यूब)$/i,'▶️'],[/^(instagram|इंस्टाग्राम|insta)$/i,'📸'],
+  [/^(success|safalta|सफलता|win|jeet|जीत)$/i,'🏆'],[/^(happy|khush|खुश|smile)$/i,'😊'],[/^(business|बिजनेस|बिज़नेस|startup)$/i,'💼'],
+  [/^(sale|sales|सेल|order|ऑर्डर|shopping)$/i,'🛒'],[/^(free|फ्री|gift)$/i,'🎁'],[/^(seekho|seekhenge|learn|सीखो|सीखेंगे|padhai|पढ़ाई|study)$/i,'📚'],
+  [/^(class|course|कोर्स|क्लास|academy|एकेडमी)$/i,'🎓'],[/^(website|वेबसाइट|online|ऑनलाइन|internet)$/i,'🌐'],[/^(ai|एआई|robot)$/i,'🤖'],
+  [/^(fast|rocket|jaldi|जल्दी|speed)$/i,'🚀'],[/^(warning|dhyan|ध्यान|galti|गलती|mistake)$/i,'⚠️'],[/^(haan|yes|हाँ|हां|sahi|सही)$/i,'✅'],
+  [/^(nahi|no|नहीं|galat|गलत)$/i,'❌'],[/^(wow|amazing|kamaal|कमाल)$/i,'🤩'],[/^(secret|raaz|राज़|राज)$/i,'🤫'],[/^(aaj|today|आज)$/i,'📅'],
+  [/^(job|naukri|नौकरी|jobs)$/i,'👔'],[/^(food|khana|खाना)$/i,'🍽️'],[/^(health|sehat|सेहत|gym)$/i,'💪']
+];
+$('emoji').addEventListener('click', () => {
+  snap(); let n = 0;
+  caps.forEach(c => {
+    if (/\p{Extended_Pictographic}/u.test(c.t)) return;
+    const w = c.t.split(/\s+/);
+    for (const wd of w){ const clean = wd.replace(/[*.,!?।"'()]/g, ''); const hit = EMOJI.find(([re]) => re.test(clean)); if (hit){ c.t = c.t.trim() + ' ' + hit[1]; n++; break; } }
+  });
+  if (!n){ hist.pop(); updUndo(); }
+  $('replMsg').textContent = n ? `${n} captions me emoji lage. Pasand na aaye to Undo dabayein.` : 'Koi matching word nahi mila.';
+  renderList(); autosave();
+});
+
+/* ---------- import SRT / VTT ---------- */
+function parseSubs(txt){
+  const out = [];
+  txt.replace(/\r/g, '').split(/\n\s*\n/).forEach(block => {
+    const lines = block.trim().split('\n'); const li = lines.findIndex(l => l.includes('-->')); if (li < 0) return;
+    const [a, b] = lines[li].split('-->').map(s => s.trim().split(' ')[0].replace(',', '.'));
+    const s = parseT(a), e = parseT(b), t = lines.slice(li + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (!isNaN(s) && !isNaN(e) && t) out.push({s:+s.toFixed(2), e:+e.toFixed(2), t});
+  });
+  return out;
+}
+$('importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const list = parseSubs(await f.text());
+  if (!list.length){ $('replMsg').textContent = 'Is file me captions nahi mile. SRT ya VTT file chunein.'; return; }
+  snap(); caps = list; raw = null; isExample = false; renderList(); autosave();
+  $('replMsg').textContent = `${list.length} captions import ho gaye.`; e.target.value = '';
+});
+
+/* ================= split whisper chunks into short captions ================= */
+function buildCaps(){
+  if (!raw) return;
+  const out = [], roman = LANGS[$('lang').value][2] === 'roman';
+  raw.forEach((ch, k) => {
+    let text = (ch.text || '').trim(); if (!text) return;
+    if (roman) text = toHinglish(text);
+    let [s, e] = ch.timestamp; if (e == null) e = (raw[k+1] && raw[k+1].timestamp[0]) || (video.duration || s + 3);
+    if (e <= s) e = s + 0.5;
+    const words = text.split(/\s+/), totalChars = words.reduce((a, w) => a + w.length + 1, 0);
+    let t = s;
+    for (let i = 0; i < words.length; i += wpc){
+      const grp = words.slice(i, i + wpc);
+      const end = (i + wpc >= words.length) ? e : t + (e - s) * grp.reduce((a, w) => a + w.length + 1, 0) / totalChars;
+      out.push({s:+t.toFixed(2), e:+end.toFixed(2), t:grp.join(' ')});
+      t = end;
+    }
+  });
+  caps = out; renderList(); autosave();
+}
+$('wpc').addEventListener('input', e => { wpc = +e.target.value; $('wpcv').textContent = e.target.value; if (raw){ snap(); buildCaps(); } });
+$('lang').addEventListener('change', () => { if (isExample){ caps = exampleCaps(); renderList(); } else if (raw){ snap(); buildCaps(); } });
+$('model').addEventListener('change', e => {
+  if (e.target.value.endsWith('small') && !Pro.can('model-best')){ e.target.value = 'onnx-community/whisper-base'; Pro.upsell('Best Hindi accuracy'); }
+});
+
+/* ================= file load ================= */
+function setFile(f){
+  if (!f) return;
+  if (!/^(video|audio)\//.test(f.type) && !/\.(mp4|mov|webm|mkv|mp3|wav|m4a|aac|ogg)$/i.test(f.name)){
+    showStatus('Ye file video ya audio nahi lag rahi. MP4, MOV, MP3 ya WAV chunein.', true); return; }
+  file = f; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f);
+  video.src = url;
+  $('fname').textContent = f.name + ' · ' + (f.size/1048576).toFixed(1) + ' MB';
+  $('go').disabled = false; $('dlVid').disabled = !(f.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(f.name));
+  if (isExample){ caps = []; isExample = false; raw = null; renderList(); }
+  $('status').hidden = true;
+}
+$('file').addEventListener('change', e => setFile(e.target.files[0]));
+const drop = $('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => setFile(e.dataTransfer.files[0]));
+
+function showStatus(text, err, pct){
+  $('status').hidden = false; $('status').classList.toggle('err', !!err); $('statusText').textContent = text;
+  const bar = $('sbar'); bar.hidden = !!err;
+  if (pct == null){ bar.classList.add('indet'); bar.firstElementChild.style.width = ''; }
+  else { bar.classList.remove('indet'); bar.firstElementChild.style.width = pct + '%'; }
+}
+
+/* ================= speech-to-text worker ================= */
+const WORKER_SRC = `
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+env.allowLocalModels = false;
+let asr = null, cur = null, dev = null;
+const post = (type, data) => self.postMessage({ type, data });
+async function load(model, device){
+  return pipeline('automatic-speech-recognition', model, {
+    device,
+    dtype: device === 'webgpu' ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : { encoder_model: 'fp32', decoder_model_merged: 'q8' },
+    progress_callback: p => post('load', p)
+  });
+}
+async function hasGPU(){ try { return !!(self.navigator.gpu && await self.navigator.gpu.requestAdapter()); } catch (e) { return false; } }
+self.onmessage = async (e) => {
+  const { audio, model, language, task } = e.data;
+  try {
+    if (!asr || cur !== model) {
+      dev = (await hasGPU()) ? 'webgpu' : 'wasm';
+      try { asr = await load(model, dev); }
+      catch (err) { if (dev !== 'webgpu') throw err; dev = 'wasm'; asr = await load(model, 'wasm'); }
+      cur = model;
+    }
+    post('transcribing', dev);
+    const opts = { return_timestamps: true, chunk_length_s: 30, stride_length_s: 5, task };
+    if (language !== 'auto') opts.language = language;
+    let out;
+    try { out = await asr(audio, opts); }
+    catch (err) {
+      if (dev !== 'webgpu') throw err;
+      dev = 'wasm'; asr = await load(model, 'wasm'); post('transcribing', dev); out = await asr(audio, opts);
+    }
+    post('done', out);
+  } catch (err) {
+    post('error', String((err && err.message) || err));
+  }
+};`;
+let worker = null;
+const getWorker = () => worker || (worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], {type:'text/javascript'})), {type:'module'}));
+async function decodeAudio(f){
+  const buf = await f.arrayBuffer();
+  const ctx = new (window.AudioContext || window.webkitAudioContext)({sampleRate:16000});
+  const ab = await ctx.decodeAudioData(buf);
+  let data;
+  if (ab.numberOfChannels > 1){
+    const a = ab.getChannelData(0), b = ab.getChannelData(1); data = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i++) data[i] = (a[i] + b[i]) / 2;
+  } else data = new Float32Array(ab.getChannelData(0));
+  ctx.close(); return data;
+}
+$('go').addEventListener('click', async () => {
+  if (!file) return;
+  const go = $('go'); go.disabled = true;
+  try {
+    showStatus('Video se audio nikal rahe hain…');
+    const audio = await decodeAudio(file);
+    const secs = audio.length / 16000, mins = secs / 60;
+    if (Pro.enabled && mins > (C.pro.freeMaxMinutes || 10) && !Pro.can('long-video')){
+      go.disabled = false; $('status').hidden = true; Pro.upsell(`${C.pro.freeMaxMinutes} minute se lambi video`); return;
+    }
+    const w = getWorker(), files = {}; let t0 = 0, timer = null;
+    const [language, task] = LANGS[$('lang').value];
+    w.onmessage = ({data:m}) => {
+      if (m.type === 'load' && m.data.status === 'progress' && m.data.total){
+        files[m.data.file] = [m.data.loaded, m.data.total];
+        const v = Object.values(files), l = v.reduce((a, x) => a + x[0], 0), tt = v.reduce((a, x) => a + x[1], 0);
+        showStatus(`AI model download ho raha hai (sirf pehli baar)… ${(l/1048576).toFixed(0)} / ${(tt/1048576).toFixed(0)} MB`, false, Math.round(l/tt*100));
+      } else if (m.type === 'transcribing'){
+        clearInterval(timer); t0 = performance.now();
+        const how = m.data === 'webgpu' ? 'GPU se (tez)' : 'CPU se';
+        const tick = () => showStatus(`Awaaz sun kar captions likh rahe hain, ${how}… ${Math.round((performance.now()-t0)/1000)}s · video ${mins.toFixed(1)} min`);
+        tick(); timer = setInterval(tick, 1000);
+      } else if (m.type === 'done'){
+        clearInterval(timer);
+        raw = m.data.chunks && m.data.chunks.length ? m.data.chunks : [{text:m.data.text || '', timestamp:[0, secs || 5]}];
+        snap(); isExample = false; buildCaps();
+        showStatus(`Ho gaya. ${caps.length} captions bane. Neeche check karke edit kar sakte hain.`, false, 100);
+        go.disabled = false; go.textContent = 'Dobara banayein';
+      } else if (m.type === 'error'){
+        clearInterval(timer);
+        showStatus('Captions nahi ban paaye: ' + m.data + '. Internet check karke dobara try karein, ya "Fast" accuracy chunein.', true);
+        go.disabled = false;
+      }
+    };
+    w.postMessage({audio, model:$('model').value, language, task}, [audio.buffer]);
+  } catch (err){
+    showStatus('Is file ka audio read nahi ho paaya. MP4 ya MP3 format me try karein.', true);
+    go.disabled = false;
+  }
+});
+
+/* ================= downloads ================= */
+function save(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const clean = t => t.replace(/\*/g, '');
+const base = () => file ? file.name.replace(/\.[^.]+$/, '') : 'captions';
+$('dlSrt').addEventListener('click', () => save(new Blob([caps.map((c, i) => `${i+1}\n${stamp(c.s, ',')} --> ${stamp(c.e, ',')}\n${clean(c.t)}\n`).join('\n')], {type:'text/plain'}), base() + '.srt'));
+$('dlVtt').addEventListener('click', () => save(new Blob(['WEBVTT\n\n' + caps.map(c => `${stamp(c.s, '.')} --> ${stamp(c.e, '.')}\n${clean(c.t)}\n`).join('\n')], {type:'text/vtt'}), base() + '.vtt'));
+$('dlTxt').addEventListener('click', () => save(new Blob([caps.map(c => clean(c.t)).join(' ')], {type:'text/plain'}), base() + '.txt'));
+
+let exporting = false;
+$('dlVid').addEventListener('click', async () => {
+  if (!url || exporting) return;
+  exporting = true; const btn = $('dlVid'); btn.disabled = true;
+  const et = $('expText'), eb = $('expBar'); $('expStatus').hidden = false;
+  try {
+    await loadFont(style.font);
+    const S = {...style}, E = {...X};
+    const v = document.createElement('video'); v.src = url; v.playsInline = true; v.preload = 'auto';
+    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; });
+    const r = X.aspect === 'orig' ? v.videoWidth / v.videoHeight : (() => { const [a, b] = X.aspect.split(':').map(Number); return a / b; })();
+    const q = Math.min(X.quality, Math.min(v.videoWidth, v.videoHeight) || X.quality);
+    let W, H; if (r < 1){ W = q; H = q / r; } else { H = q; W = q * r; }
+    W = Math.round(W / 2) * 2; H = Math.round(H / 2) * 2;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    const stream = cv.captureStream(30);
+    const actx = new AudioContext(); const src = actx.createMediaElementSource(v); const dest = actx.createMediaStreamDestination();
+    src.connect(dest); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
+    const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    if (!mime) throw new Error('recorder');
+    const rec = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond: W * H > 1e6 ? 10e6 : 6e6});
+    const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    const done = new Promise(ok => rec.onstop = ok);
+    const draw = () => {
+      drawFrame(ctx, W, H, v, v.currentTime, v.duration, S, E);
+      const pct = v.currentTime / v.duration * 100; eb.style.width = pct + '%';
+      et.textContent = `Captioned video ban rahi hai… ${Math.round(pct)}% (is tab ko khula rakhein)`;
+      if (!v.ended) v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw);
+    };
+    rec.start(500); await v.play(); draw();
+    await new Promise(ok => v.onended = ok);
+    rec.stop(); await done; actx.close();
+    save(new Blob(parts, {type:mime.split(';')[0]}), base() + '-captions.' + (mime.includes('mp4') ? 'mp4' : 'webm'));
+    et.textContent = `Video download ho gayi (${W}×${H}).`; eb.style.width = '100%';
+  } catch (err){
+    et.textContent = 'Video export nahi ho paayi. Chrome ya Edge me try karein, ya SRT download karke CapCut me lagayein.';
+  }
+  exporting = false; btn.disabled = false;
+});
+
+/* ================= Pro labels ================= */
+document.querySelectorAll('.pro-only').forEach(el => el.hidden = !Pro.enabled);
+
+/* ================= start ================= */
+if (Pro.enabled && !Pro.can('export-1080')) $('quality').value = '720';
+X.quality = +$('quality').value;
+renderList(); renderChips(); renderGallery(); setControls(); loadFont(style.font); updUndo(); offerRestore();
+requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
